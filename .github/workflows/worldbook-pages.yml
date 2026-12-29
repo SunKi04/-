@@ -1,5 +1,7 @@
 name: Deploy Worldbook Demo
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +21,7 @@ jobs:
       - name: Reassemble and verify static site
         run: |
           cat .worldbook/part-* > "$RUNNER_TEMP/site.tar.gz"
-          sha256sum -c .worldbook/archive.sha256
+          printf '%s  %s\n' "$(cat .worldbook/archive.sha256)" "$RUNNER_TEMP/site.tar.gz" | sha256sum -c -
           mkdir -p _site
           tar -xzf "$RUNNER_TEMP/site.tar.gz" -C _site
       - uses: actions/configure-pages@v5
