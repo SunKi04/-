@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>UI 演示模板</title>
 <link rel="icon" href="data:,">
+<style>#panel .tabs{align-self:flex-start;width:calc(50% - 2px)}#quick{display:none!important}</style>
 </head>
 <body>
 <!--
@@ -36,7 +37,7 @@
   5. 新页面直接写在 template 中，去掉示例专用的 data-app、data-mark、data-step 属性。保持单文件，不引用外部文件。原业务资源独立放在文件末尾的 EXAMPLES 区，不必读取。新项目可整段删除这个区域。
 -->
 <!-- CONTENT:START -->
-<template id="project" data-title="离间计" data-label="产品体验" data-device="phone" data-phone-width="393" data-phone-height="852" data-web-width="1440" data-web-height="900" data-domain="lf3-static.bytednsdoc.com">
+<template id="project" data-title="离间计" data-label="产品体验" data-device="phone" data-phone-width="393" data-phone-height="852" data-domain="lf3-static.bytednsdoc.com">
   <style>
     html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
     .game-frame{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -44,9 +45,6 @@
 </template>
 <template data-page="home" data-device="phone" data-group="移动端 · 离间计" data-name="游戏体验" data-full>
   <iframe class="game-frame" src="https://lf3-static.bytednsdoc.com/obj/eden-cn/lmj_ubfuhps/ljhwZthlaukjlkulzlp/lijianji/202600610_1/index.html" title="离间计移动端游戏" allow="autoplay; fullscreen" allowfullscreen></iframe>
-</template>
-<template data-page="home" data-device="web" data-group="Web 端 · 离间计" data-name="游戏体验" data-full>
-  <iframe class="game-frame" src="https://lf3-static.bytednsdoc.com/obj/eden-cn/lmj_ubfuhps/ljhwZthlaukjlkulzlp/lijianji/202600610_1/index.html" title="离间计网页端游戏" allow="autoplay; fullscreen" allowfullscreen></iframe>
 </template>
 <!-- CONTENT:END -->
 
@@ -331,8 +329,7 @@ body.narrow #board{padding-left:16px;padding-right:16px;gap:0}body.narrow #stage
       <button class="mini" id="dismiss" aria-label="收起导航" data-action="hide" data-symbol="x"></button>
     </header>
     <div class="tabs" role="group" aria-label="预览设备">
-      <button data-mode="phone" aria-keyshortcuts="D" title="手机端 (D)"><i data-symbol="device-mobile"></i>手机端</button>
-      <button data-mode="web" aria-keyshortcuts="D" title="Web 端 (D)"><i data-symbol="device-laptop"></i>Web 端</button>
+      <button data-mode="phone" title="手机端"><i data-symbol="device-mobile"></i>手机端</button>
     </div>
     <nav id="routes" aria-label="演示场景"></nav>
     <footer>
@@ -383,7 +380,7 @@ body.narrow #board{padding-left:16px;padding-right:16px;gap:0}body.narrow #stage
   <hr>
   <h3>演示快捷键</h3>
   <div class="keys">
-    <div>前后翻页<span><kbd>←</kbd> <kbd>→</kbd></span></div><div>切换设备<kbd>D</kbd></div>
+    <div>前后翻页<span><kbd>←</kbd> <kbd>→</kbd></span></div>
     <div>跳到指定页<kbd>1–9</kbd></div><div>隐藏或显示导航<kbd>H</kbd></div>
     <div>重置演示<kbd>R</kbd></div><div>打开帮助<kbd>?</kbd></div>
   </div>
