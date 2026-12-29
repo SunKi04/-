@@ -24,6 +24,7 @@ jobs:
           printf '%s  %s\n' "$(cat .worldbook/archive.sha256)" "$RUNNER_TEMP/site.tar.gz" | sha256sum -c -
           mkdir -p _site
           tar -xzf "$RUNNER_TEMP/site.tar.gz" -C _site
+          cp -a lijianji _site/lijianji
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
